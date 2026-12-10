@@ -2,6 +2,7 @@ import { fromPromise } from '@apollo/client';
 import { onError } from '@apollo/client/link/error';
 import base64 from 'base-64';
 
+import churchHeaders from './churchHeaders';
 import { AUTH_TOKEN_KEY, AUTH_REFRESH_TOKEN_KEY } from '../config/keys';
 
 const uri =
@@ -34,7 +35,7 @@ async function fetchNewAccessToken(church_slug) {
   return fetch(uri, {
     method: 'POST',
     headers: {
-      'x-church': church_slug,
+      ...churchHeaders(church_slug),
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({

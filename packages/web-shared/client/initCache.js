@@ -1,6 +1,7 @@
 import { InMemoryCache } from '@apollo/client/core';
 import { persistCache } from 'apollo3-cache-persist';
 
+import churchHeaders from './churchHeaders';
 import { uri } from './httpLink';
 
 const initCache = async (initialState, { church }) => {
@@ -8,7 +9,7 @@ const initCache = async (initialState, { church }) => {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'x-church': church,
+      ...churchHeaders(church),
     },
     body: JSON.stringify({
       query: `
