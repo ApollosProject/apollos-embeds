@@ -16,6 +16,7 @@ export async function generateMetadata({ searchParams }, parent) {
     headers().get('host') || headers().get('x-forwarded-host') || headers().get('referer');
 
   const churchSlug = getChurchSlug(route);
+  if (!churchSlug) return parent;
 
   const { type, randomId } = parseSlugToIdAndType(id) ?? [];
 
